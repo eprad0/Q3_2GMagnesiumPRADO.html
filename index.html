@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Club Selection</title>
+
+    <!-- css styling --> 
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url("backgroundofform.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        form {
+            background-color: #c8f7c5;
+            width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 6px;
+            margin-top: 4px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border: 2px solid green;
+            background-color: #e6ffe6;
+        }
+
+        button, a {
+            margin-top: 10px;
+            padding: 8px 15px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Club Selection</h2>
+
+<form onsubmit="return saveSignup();" onreset="return confirmReset();">
+
+    <label>
+        Student ID:
+        <input type="number" id="sid" required>
+    </label>
+
+    <label>
+        Full Name:
+        <input type="text" id="name" required>
+    </label>
+
+    <label>
+        Grade Level:
+        <select id="grade" required>
+            <option value="">-- Select Grade --</option>
+            <option value="Grade 7">Grade 7</option>
+            <option value="Grade 8">Grade 8</option>
+            <option value="Grade 9">Grade 9</option>
+            <option value="Grade 10">Grade 10</option>
+        </select>
+    </label>
+
+    <label>
+        Email:
+        <input type="email" id="email" required>
+    </label>
+
+    <label>
+        Mobile:
+        <input type="text" id="mobile" required>
+    </label>
+
+    <label>
+        Preferred Club:
+        <select id="club" required>
+            <option value="">-- Select Club --</option>
+            <option value="Himig Agham">Himig Agham</option>
+            <option value="Bravura">Bravura</option>
+            <option value="Volant">Volant</option>
+            <option value="MUN">MUN</option>
+            <option value="Sightlines">Sightlines</option>
+        </select>
+    </label>
+
+    <label>
+        Intern / Extern:
+        <input type="radio" name="status" value="Intern" required> Intern
+        <input type="radio" name="status" value="Extern"> Extern
+    </label>
+
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+    <br><br>
+    <a href="viewSignups.html">View Signups</a>
+
+</form>
+
+</body>
+</html>
+
+<script>
+        function saveSignup() {
+
+            // asks user to confirm submission
+            if (!confirm("Do you want to submit this signup?")) {
+                return false;
+            }
+
+            // get existing sign ups
+            let signups = JSON.parse(localStorage.getItem("signups"));
+
+            // creates an empty array if there are no signups
+            if (!signups) {
+                signups = [];
+            }
+
+            // creates an object for the new signup
+            let signup = {
+                id: document.getElementById("sid").value,
+                name: document.getElementById("name").value,
+                grade: document.getElementById("grade").value,
+                email: document.getElementById("email").value,
+                mobile: document.getElementById("mobile").value,
+                club: document.getElementById("club").value,
+                status: document.querySelector("input[name='status']:checked").value
+            };
+
+            // pushes the new sign up to the list
+            signups.push(signup);
+
+            // saves the new sign up to localStorage
+            localStorage.setItem("signups", JSON.stringify(signups));
+
+            // notify the successful sign up
+            alert("Signup saved successfully!");
+
+            return true;
+        }
+
+        // Confirm before resetting the form
+        function confirmReset() {
+            return confirm("Are you sure you want to reset the form?");
+        }
+</script>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Show List of Students Who Signed-Up</title>
+
+    <!-- css styling --> 
+
+    <style> 
+        body {
+            font-family: Arial, sans-serif; 
+            background-image: url("backgroundofform.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .container {
+            background-color: #c8f7c5;
+            width: 90%;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        select {
+            padding: 6px;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 6px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        a {
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+    </style>
+
+
+<body onload="loadSignups()">
+
+<div class="container">
+
+    <h2>List of Students Who Signed-Up</h2>
+
+     <!-- redirects user back to sign up page --> 
+
+    <a href="index.html">Back to Signup</a><br><br>
+
+    Select Your Club:
+    <select id="filter" onchange="loadSignups()">
+        <option value="All">All</option>
+        <option value="Himig Agham">Himig Agham</option>
+        <option value="Bravura">Bravura</option>
+        <option value="Volant">Volant</option>
+        <option value="MUN">MUN</option>
+        <option value="Sightlines">Sightlines</option>
+    </select>
+
+    <p>Total Signup: <span id="total">0</span></p>
+
+     <!-- displays details of each sign up --> 
+
+    <table>
+        <thead>
+            <tr>
+                <th>Club</th>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Grade</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Intern | Extern</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+</div>
+
+</body>
+</html>
+
+<script>
+    // loads the signups from the sign up page and displays in a table
+        function loadSignups() {
+            let signups = JSON.parse(localStorage.getItem("signups")) || [];
+            let clubFilter = document.getElementById("filter").value;
+            let table = document.getElementById("tableBody");
+            let total = document.getElementById("total");
+
+            table.innerHTML = "";
+            let count = 0;
+            //updates the count and sign ups
+
+            signups.forEach(s => {
+                if (clubFilter === "All" || s.club === clubFilter) {
+                    count++; 
+                    table.innerHTML += `
+                        <tr>
+                            <td>${s.club}</td>
+                            <td>${s.id}</td>
+                            <td>${s.name}</td>
+                            <td>${s.grade}</td>
+                            <td>${s.email}</td>
+                            <td>${s.mobile}</td>
+                            <td>${s.status}</td>
+                        </tr>
+                    `;
+                }
+            });
+
+            total.innerText = count;
+            //displays no sign ups if the sign up count is 0
+
+            if (count === 0) {
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="7">No Sign Ups for the club</td>
+                    </tr>
+                `;
+            }
+        }
+    </script>
+</head>
